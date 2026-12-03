@@ -1,6 +1,7 @@
 {
   "domain": "radiator_sensors",
   "name": "Radiator Sensors",
+  "categories": ["sensors"],
   "codeowners": ["@Connect-and-Exchange"],
   "config_flow": true,
   "dependencies": ["mqtt"],
