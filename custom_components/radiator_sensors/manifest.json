@@ -1,0 +1,13 @@
+{
+  "domain": "radiator_sensors",
+  "name": "Radiator Sensors",
+  "codeowners": ["@Connect-and-Exchange"],
+  "config_flow": true,
+  "dependencies": ["mqtt"],
+  "documentation": "https://github.com/Connect-and-Exchange/radiatorbalans-HACS",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Connect-and-Exchange/radiatorbalans-HACS/issues",
+  "mqtt": ["cande-rs/+/probe/+/info"],
+  "version": "0.5.0"
+}

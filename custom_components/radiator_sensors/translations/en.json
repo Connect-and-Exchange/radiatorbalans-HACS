@@ -1,0 +1,350 @@
+{
+  "config": {
+    "flow_title": "Radiator Sensors ({site})",
+    "step": {
+      "confirm": {
+        "title": "Radiator Sensors",
+        "description": "Temperature probes were found for site **{site}**. Set it up to map the probes to radiators.",
+        "data": {
+          "radiators": "Number of radiators"
+        },
+        "data_description": {
+          "radiators": "Radiators are created with a number; name them afterwards under Configure."
+        }
+      },
+      "user": {
+        "title": "Radiator Sensors",
+        "description": "Set up a site by hand. The sensor boards publish under topic base, site, probe: for example cande-rs/home/probe/...",
+        "data": {
+          "site": "Site",
+          "base": "Topic base",
+          "radiators": "Number of radiators"
+        },
+        "data_description": {
+          "site": "The Site setting of the sensor boards.",
+          "base": "The first part of the Probe Topic of the sensor boards."
+        }
+      }
+    },
+    "error": {
+      "invalid_site": "A site is one word without /, + or #.",
+      "invalid_base": "Not a valid MQTT topic."
+    },
+    "abort": {
+      "already_configured": "This site is already set up.",
+      "already_in_progress": "Setup of this site is already in progress.",
+      "invalid_discovery_info": "The message on the broker is not a probe announcement.",
+      "mqtt_required": "Set up the MQTT integration first."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Radiator Sensors",
+        "description": "Changes are stored on the MQTT broker at once, so the HMI sees them too.",
+        "menu_options": {
+          "map_select": "Map probes to a radiator",
+          "map_plant": "Map probes to the heat pump",
+          "map_manifold": "Map probes to the floor heating manifold",
+          "map_floor_select": "Map probes to a floor loop",
+          "radiator_select": "Name a radiator",
+          "radiator_count": "Number of radiators",
+          "finish": "Done"
+        }
+      },
+      "radiator_count": {
+        "title": "Number of radiators",
+        "description": "Radiators above this number are removed, with their devices and their probe mapping.",
+        "data": {
+          "radiators": "Number of radiators"
+        }
+      },
+      "radiator_select": {
+        "title": "Name a radiator",
+        "data": {
+          "radiator": "Radiator"
+        }
+      },
+      "radiator_edit": {
+        "title": "Radiator {number}",
+        "data": {
+          "name": "Name",
+          "floor": "Floor"
+        },
+        "data_description": {
+          "floor": "0 is the ground floor. Leave empty if not needed."
+        }
+      },
+      "map_select": {
+        "title": "Map probes",
+        "data": {
+          "radiator": "Radiator"
+        }
+      },
+      "map_probes": {
+        "title": "{number} · {name}",
+        "description": "Each probe shows its temperature now and its board. To recognise a probe, warm it by hand and open this screen again.",
+        "data": {
+          "inlet": "Inlet probe",
+          "outlet": "Outlet probe"
+        }
+      },
+      "map_plant": {
+        "title": "Heat pump",
+        "description": "The measuring points of the heat pump, the buffer tank and the system. A point without a probe gets no sensor. Each probe shows its temperature now and its board.",
+        "data": {
+          "hp_supply": "Heat pump supply",
+          "hp_return": "Heat pump return",
+          "buffer_in": "Buffer inlet",
+          "buffer_out": "Buffer outlet",
+          "buffer_tank": "Buffer tank",
+          "system_supply": "System supply",
+          "system_return": "System return"
+        }
+      },
+      "map_manifold": {
+        "title": "Floor heating manifold",
+        "description": "The supply and the return of the manifold itself. Each probe shows its temperature now and its board.",
+        "data": {
+          "inlet": "Supply probe",
+          "outlet": "Return probe"
+        }
+      },
+      "map_floor_select": {
+        "title": "Map probes to a floor loop",
+        "description": "Loops that have a probe now: {loops}.",
+        "data": {
+          "loop": "Floor loop"
+        },
+        "data_description": {
+          "loop": "Number of the loop, from 1."
+        }
+      },
+      "map_floor": {
+        "title": "Floor loop {number}",
+        "description": "Each probe shows its temperature now and its board. A loop without a probe has no device.",
+        "data": {
+          "inlet": "Inlet probe",
+          "outlet": "Outlet probe"
+        }
+      }
+    },
+    "error": {
+      "same_probe": "Inlet and outlet cannot be the same probe.",
+      "probe_twice": "A probe can measure one place only."
+    },
+    "abort": {
+      "not_loaded": "The integration is not running. Check that the MQTT integration is connected.",
+      "no_radiators": "There are no radiators yet. Set the number of radiators first."
+    }
+  },
+  "device": {
+    "heat_pump": {
+      "name": "Heat pump"
+    },
+    "floor_manifold": {
+      "name": "Floor heating manifold"
+    },
+    "floor_loop": {
+      "name": "Floor loop {number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "on_battery": {
+        "name": "On battery"
+      },
+      "battery_low": {
+        "name": "Battery low"
+      },
+      "charging": {
+        "name": "Charging"
+      }
+    },
+    "sensor": {
+      "inlet": {
+        "name": "Inlet temperature"
+      },
+      "outlet": {
+        "name": "Outlet temperature"
+      },
+      "delta": {
+        "name": "Temperature difference"
+      },
+      "inlet_probe": {
+        "name": "Inlet probe"
+      },
+      "outlet_probe": {
+        "name": "Outlet probe"
+      },
+      "probes_found": {
+        "name": "Probes found"
+      },
+      "probes_unmapped": {
+        "name": "Probes not mapped"
+      },
+      "radiators_complete": {
+        "name": "Radiators complete"
+      },
+      "boards_on_battery": {
+        "name": "Boards on battery"
+      },
+      "boards_battery_low": {
+        "name": "Boards with low battery"
+      },
+      "plant_hp_supply": {
+        "name": "Heat pump supply temperature"
+      },
+      "plant_hp_return": {
+        "name": "Heat pump return temperature"
+      },
+      "plant_buffer_in": {
+        "name": "Buffer inlet temperature"
+      },
+      "plant_buffer_out": {
+        "name": "Buffer outlet temperature"
+      },
+      "plant_buffer_tank": {
+        "name": "Buffer tank temperature"
+      },
+      "plant_system_supply": {
+        "name": "System supply temperature"
+      },
+      "plant_system_return": {
+        "name": "System return temperature"
+      },
+      "plant_hp_delta": {
+        "name": "Heat pump temperature difference"
+      },
+      "plant_system_delta": {
+        "name": "System temperature difference"
+      },
+      "manifold_supply": {
+        "name": "Supply temperature"
+      },
+      "manifold_return": {
+        "name": "Return temperature"
+      },
+      "battery": {
+        "name": "Battery"
+      },
+      "battery_level": {
+        "name": "Battery level",
+        "state": {
+          "empty": "Empty",
+          "low": "Low",
+          "good": "Good",
+          "full": "Full"
+        }
+      }
+    }
+  },
+  "selector": {
+    "side": {
+      "options": {
+        "inlet": "Inlet",
+        "outlet": "Outlet"
+      }
+    },
+    "plant_point": {
+      "options": {
+        "hp_supply": "Heat pump supply",
+        "hp_return": "Heat pump return",
+        "buffer_in": "Buffer inlet",
+        "buffer_out": "Buffer outlet",
+        "buffer_tank": "Buffer tank",
+        "system_supply": "System supply",
+        "system_return": "System return"
+      }
+    }
+  },
+  "services": {
+    "map_probe": {
+      "name": "Map probe",
+      "description": "Maps a temperature probe to one side of a radiator. A probe that held that side is cleared.",
+      "fields": {
+        "probe_id": {
+          "name": "Probe ID",
+          "description": "Hardware ID of the probe, 16 hex digits."
+        },
+        "radiator": {
+          "name": "Radiator",
+          "description": "Number of the radiator."
+        },
+        "side": {
+          "name": "Side",
+          "description": "Inlet or outlet."
+        },
+        "site": {
+          "name": "Site",
+          "description": "Only needed when more than one site is set up."
+        }
+      }
+    },
+    "map_plant_probe": {
+      "name": "Map probe to the heat pump",
+      "description": "Maps a temperature probe to a measuring point of the heat pump, the buffer tank or the system. A probe that held that point is cleared.",
+      "fields": {
+        "probe_id": {
+          "name": "Probe ID",
+          "description": "Hardware ID of the probe, 16 hex digits."
+        },
+        "point": {
+          "name": "Measuring point",
+          "description": "The point the probe measures."
+        },
+        "site": {
+          "name": "Site",
+          "description": "Only needed when more than one site is set up."
+        }
+      }
+    },
+    "map_floor_probe": {
+      "name": "Map probe to floor heating",
+      "description": "Maps a temperature probe to one side of a floor loop, or of the manifold (loop 0). A probe that held that side is cleared.",
+      "fields": {
+        "probe_id": {
+          "name": "Probe ID",
+          "description": "Hardware ID of the probe, 16 hex digits."
+        },
+        "loop": {
+          "name": "Floor loop",
+          "description": "Number of the loop, from 1; 0 is the manifold itself (inlet is its supply, outlet its return)."
+        },
+        "side": {
+          "name": "Side",
+          "description": "Inlet or outlet."
+        },
+        "site": {
+          "name": "Site",
+          "description": "Only needed when more than one site is set up."
+        }
+      }
+    },
+    "unmap_probe": {
+      "name": "Unmap probe",
+      "description": "Clears the mapping of a temperature probe.",
+      "fields": {
+        "probe_id": {
+          "name": "Probe ID",
+          "description": "Hardware ID of the probe, 16 hex digits."
+        },
+        "site": {
+          "name": "Site",
+          "description": "Only needed when more than one site is set up."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_site": {
+      "message": "No site of Radiator Sensors is running, or none with that name."
+    },
+    "site_required": {
+      "message": "More than one site is set up; name the site."
+    },
+    "unknown_radiator": {
+      "message": "Radiator {radiator} does not exist."
+    }
+  }
+}

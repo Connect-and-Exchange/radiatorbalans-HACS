@@ -1,0 +1,93 @@
+map_probe:
+  fields:
+    probe_id:
+      required: true
+      example: "28FF641E8D3C0A45"
+      selector:
+        text:
+    radiator:
+      required: true
+      example: 7
+      selector:
+        number:
+          min: 1
+          max: 99
+          mode: box
+    side:
+      required: true
+      selector:
+        select:
+          translation_key: side
+          options:
+            - inlet
+            - outlet
+    site:
+      required: false
+      example: home
+      selector:
+        text:
+map_plant_probe:
+  fields:
+    probe_id:
+      required: true
+      example: "28FF641E8D3C0A45"
+      selector:
+        text:
+    point:
+      required: true
+      selector:
+        select:
+          translation_key: plant_point
+          options:
+            - hp_supply
+            - hp_return
+            - buffer_in
+            - buffer_out
+            - buffer_tank
+            - system_supply
+            - system_return
+    site:
+      required: false
+      example: home
+      selector:
+        text:
+map_floor_probe:
+  fields:
+    probe_id:
+      required: true
+      example: "28FF641E8D3C0A45"
+      selector:
+        text:
+    loop:
+      required: true
+      example: 4
+      selector:
+        number:
+          min: 0
+          max: 32
+          mode: box
+    side:
+      required: true
+      selector:
+        select:
+          translation_key: side
+          options:
+            - inlet
+            - outlet
+    site:
+      required: false
+      example: home
+      selector:
+        text:
+unmap_probe:
+  fields:
+    probe_id:
+      required: true
+      example: "28FF641E8D3C0A45"
+      selector:
+        text:
+    site:
+      required: false
+      example: home
+      selector:
+        text:

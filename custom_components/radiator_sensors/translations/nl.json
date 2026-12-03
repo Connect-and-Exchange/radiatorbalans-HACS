@@ -1,0 +1,350 @@
+{
+  "config": {
+    "flow_title": "Radiator Sensors ({site})",
+    "step": {
+      "confirm": {
+        "title": "Radiator Sensors",
+        "description": "Er zijn temperatuursensoren gevonden voor locatie **{site}**. Stel de integratie in om de sensoren aan radiatoren te koppelen.",
+        "data": {
+          "radiators": "Aantal radiatoren"
+        },
+        "data_description": {
+          "radiators": "Radiatoren worden met een nummer aangemaakt; geef ze daarna een naam onder Configureren."
+        }
+      },
+      "user": {
+        "title": "Radiator Sensors",
+        "description": "Stel een locatie handmatig in. De sensorborden publiceren onder topic-basis, locatie, probe: bijvoorbeeld cande-rs/home/probe/...",
+        "data": {
+          "site": "Locatie",
+          "base": "Topic-basis",
+          "radiators": "Aantal radiatoren"
+        },
+        "data_description": {
+          "site": "De instelling Site van de sensorborden.",
+          "base": "Het eerste deel van het Probe Topic van de sensorborden."
+        }
+      }
+    },
+    "error": {
+      "invalid_site": "Een locatie is één woord zonder /, + of #.",
+      "invalid_base": "Geen geldig MQTT-topic."
+    },
+    "abort": {
+      "already_configured": "Deze locatie is al ingesteld.",
+      "already_in_progress": "Het instellen van deze locatie is al bezig.",
+      "invalid_discovery_info": "Het bericht op de broker is geen aankondiging van een sensor.",
+      "mqtt_required": "Stel eerst de MQTT-integratie in."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Radiator Sensors",
+        "description": "Wijzigingen worden direct op de MQTT-broker opgeslagen, zodat de HMI ze ook ziet.",
+        "menu_options": {
+          "map_select": "Sensoren aan een radiator koppelen",
+          "map_plant": "Sensoren aan de warmtepomp koppelen",
+          "map_manifold": "Sensoren aan de verdeler van de vloerverwarming koppelen",
+          "map_floor_select": "Sensoren aan een vloergroep koppelen",
+          "radiator_select": "Een radiator een naam geven",
+          "radiator_count": "Aantal radiatoren",
+          "finish": "Klaar"
+        }
+      },
+      "radiator_count": {
+        "title": "Aantal radiatoren",
+        "description": "Radiatoren boven dit nummer worden verwijderd, met hun apparaten en hun sensorkoppeling.",
+        "data": {
+          "radiators": "Aantal radiatoren"
+        }
+      },
+      "radiator_select": {
+        "title": "Een radiator een naam geven",
+        "data": {
+          "radiator": "Radiator"
+        }
+      },
+      "radiator_edit": {
+        "title": "Radiator {number}",
+        "data": {
+          "name": "Naam",
+          "floor": "Verdieping"
+        },
+        "data_description": {
+          "floor": "0 is de begane grond. Laat leeg als het niet nodig is."
+        }
+      },
+      "map_select": {
+        "title": "Sensoren koppelen",
+        "data": {
+          "radiator": "Radiator"
+        }
+      },
+      "map_probes": {
+        "title": "{number} · {name}",
+        "description": "Elke sensor toont zijn temperatuur van nu en zijn bord. Om een sensor te herkennen: verwarm hem met de hand en open dit scherm opnieuw.",
+        "data": {
+          "inlet": "Sensor aanvoer",
+          "outlet": "Sensor retour"
+        }
+      },
+      "map_plant": {
+        "title": "Warmtepomp",
+        "description": "De meetpunten van de warmtepomp, het buffervat en het systeem. Een punt zonder sensor krijgt geen entiteit. Elke sensor toont zijn temperatuur van nu en zijn bord.",
+        "data": {
+          "hp_supply": "Aanvoer warmtepomp",
+          "hp_return": "Retour warmtepomp",
+          "buffer_in": "Buffer in",
+          "buffer_out": "Buffer uit",
+          "buffer_tank": "Buffervat",
+          "system_supply": "Aanvoer systeem",
+          "system_return": "Retour systeem"
+        }
+      },
+      "map_manifold": {
+        "title": "Verdeler vloerverwarming",
+        "description": "De aanvoer en de retour van de verdeler zelf. Elke sensor toont zijn temperatuur van nu en zijn bord.",
+        "data": {
+          "inlet": "Sensor aanvoer",
+          "outlet": "Sensor retour"
+        }
+      },
+      "map_floor_select": {
+        "title": "Sensoren aan een vloergroep koppelen",
+        "description": "Groepen die nu een sensor hebben: {loops}.",
+        "data": {
+          "loop": "Vloergroep"
+        },
+        "data_description": {
+          "loop": "Nummer van de groep, vanaf 1."
+        }
+      },
+      "map_floor": {
+        "title": "Vloergroep {number}",
+        "description": "Elke sensor toont zijn temperatuur van nu en zijn bord. Een groep zonder sensor heeft geen apparaat.",
+        "data": {
+          "inlet": "Sensor aanvoer",
+          "outlet": "Sensor retour"
+        }
+      }
+    },
+    "error": {
+      "same_probe": "Aanvoer en retour kunnen niet dezelfde sensor zijn.",
+      "probe_twice": "Een sensor kan maar één plaats meten."
+    },
+    "abort": {
+      "not_loaded": "De integratie draait niet. Controleer of de MQTT-integratie verbonden is.",
+      "no_radiators": "Er zijn nog geen radiatoren. Stel eerst het aantal radiatoren in."
+    }
+  },
+  "device": {
+    "heat_pump": {
+      "name": "Warmtepomp"
+    },
+    "floor_manifold": {
+      "name": "Verdeler vloerverwarming"
+    },
+    "floor_loop": {
+      "name": "Vloergroep {number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "on_battery": {
+        "name": "Op batterij"
+      },
+      "battery_low": {
+        "name": "Batterij bijna leeg"
+      },
+      "charging": {
+        "name": "Laadt op"
+      }
+    },
+    "sensor": {
+      "inlet": {
+        "name": "Aanvoertemperatuur"
+      },
+      "outlet": {
+        "name": "Retourtemperatuur"
+      },
+      "delta": {
+        "name": "Temperatuurverschil"
+      },
+      "inlet_probe": {
+        "name": "Sensor aanvoer"
+      },
+      "outlet_probe": {
+        "name": "Sensor retour"
+      },
+      "probes_found": {
+        "name": "Sensoren gevonden"
+      },
+      "probes_unmapped": {
+        "name": "Sensoren niet gekoppeld"
+      },
+      "radiators_complete": {
+        "name": "Radiatoren compleet"
+      },
+      "boards_on_battery": {
+        "name": "Borden op batterij"
+      },
+      "boards_battery_low": {
+        "name": "Borden met bijna lege batterij"
+      },
+      "plant_hp_supply": {
+        "name": "Aanvoertemperatuur warmtepomp"
+      },
+      "plant_hp_return": {
+        "name": "Retourtemperatuur warmtepomp"
+      },
+      "plant_buffer_in": {
+        "name": "Temperatuur buffer in"
+      },
+      "plant_buffer_out": {
+        "name": "Temperatuur buffer uit"
+      },
+      "plant_buffer_tank": {
+        "name": "Temperatuur buffervat"
+      },
+      "plant_system_supply": {
+        "name": "Aanvoertemperatuur systeem"
+      },
+      "plant_system_return": {
+        "name": "Retourtemperatuur systeem"
+      },
+      "plant_hp_delta": {
+        "name": "Temperatuurverschil warmtepomp"
+      },
+      "plant_system_delta": {
+        "name": "Temperatuurverschil systeem"
+      },
+      "manifold_supply": {
+        "name": "Aanvoertemperatuur"
+      },
+      "manifold_return": {
+        "name": "Retourtemperatuur"
+      },
+      "battery": {
+        "name": "Batterij"
+      },
+      "battery_level": {
+        "name": "Batterijniveau",
+        "state": {
+          "empty": "Leeg",
+          "low": "Laag",
+          "good": "Goed",
+          "full": "Vol"
+        }
+      }
+    }
+  },
+  "selector": {
+    "side": {
+      "options": {
+        "inlet": "Aanvoer",
+        "outlet": "Retour"
+      }
+    },
+    "plant_point": {
+      "options": {
+        "hp_supply": "Aanvoer warmtepomp",
+        "hp_return": "Retour warmtepomp",
+        "buffer_in": "Buffer in",
+        "buffer_out": "Buffer uit",
+        "buffer_tank": "Buffervat",
+        "system_supply": "Aanvoer systeem",
+        "system_return": "Retour systeem"
+      }
+    }
+  },
+  "services": {
+    "map_probe": {
+      "name": "Sensor koppelen",
+      "description": "Koppelt een temperatuursensor aan één zijde van een radiator. Een sensor die die zijde had, wordt ontkoppeld.",
+      "fields": {
+        "probe_id": {
+          "name": "Sensor-ID",
+          "description": "Hardware-ID van de sensor, 16 hexadecimale tekens."
+        },
+        "radiator": {
+          "name": "Radiator",
+          "description": "Nummer van de radiator."
+        },
+        "side": {
+          "name": "Zijde",
+          "description": "Aanvoer of retour."
+        },
+        "site": {
+          "name": "Locatie",
+          "description": "Alleen nodig als er meer dan één locatie is ingesteld."
+        }
+      }
+    },
+    "map_plant_probe": {
+      "name": "Sensor aan de warmtepomp koppelen",
+      "description": "Koppelt een temperatuursensor aan een meetpunt van de warmtepomp, het buffervat of het systeem. Een sensor die dat punt had, wordt ontkoppeld.",
+      "fields": {
+        "probe_id": {
+          "name": "Sensor-ID",
+          "description": "Hardware-ID van de sensor, 16 hexadecimale tekens."
+        },
+        "point": {
+          "name": "Meetpunt",
+          "description": "Het punt dat de sensor meet."
+        },
+        "site": {
+          "name": "Locatie",
+          "description": "Alleen nodig als er meer dan één locatie is ingesteld."
+        }
+      }
+    },
+    "map_floor_probe": {
+      "name": "Sensor aan de vloerverwarming koppelen",
+      "description": "Koppelt een temperatuursensor aan één zijde van een vloergroep, of van de verdeler (groep 0). Een sensor die die zijde had, wordt ontkoppeld.",
+      "fields": {
+        "probe_id": {
+          "name": "Sensor-ID",
+          "description": "Hardware-ID van de sensor, 16 hexadecimale tekens."
+        },
+        "loop": {
+          "name": "Vloergroep",
+          "description": "Nummer van de groep, vanaf 1; 0 is de verdeler zelf (aanvoer is inlet, retour is outlet)."
+        },
+        "side": {
+          "name": "Zijde",
+          "description": "Aanvoer of retour."
+        },
+        "site": {
+          "name": "Locatie",
+          "description": "Alleen nodig als er meer dan één locatie is ingesteld."
+        }
+      }
+    },
+    "unmap_probe": {
+      "name": "Sensor ontkoppelen",
+      "description": "Wist de koppeling van een temperatuursensor.",
+      "fields": {
+        "probe_id": {
+          "name": "Sensor-ID",
+          "description": "Hardware-ID van de sensor, 16 hexadecimale tekens."
+        },
+        "site": {
+          "name": "Locatie",
+          "description": "Alleen nodig als er meer dan één locatie is ingesteld."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_site": {
+      "message": "Er draait geen locatie van Radiator Sensors, of geen met die naam."
+    },
+    "site_required": {
+      "message": "Er is meer dan één locatie ingesteld; geef de locatie op."
+    },
+    "unknown_radiator": {
+      "message": "Radiator {radiator} bestaat niet."
+    }
+  }
+}
