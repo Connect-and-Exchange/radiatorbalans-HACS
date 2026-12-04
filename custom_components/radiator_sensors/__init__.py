@@ -44,6 +44,7 @@ from .const import (
     SIDES,
 )
 from .entity import radiator_device_identifier
+from .frontend import async_register_cards
 from .hub import REMOVED, UPDATED, RadiatorHub
 
 type RadiatorConfigEntry = ConfigEntry[RadiatorHub]
@@ -189,6 +190,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         await hub.async_map_floor(
             call.data[ATTR_PROBE_ID], call.data[ATTR_LOOP], call.data[ATTR_SIDE]
         )
+
+    await async_register_cards(hass)
 
     hass.services.async_register(DOMAIN, SERVICE_MAP_PROBE, map_probe, MAP_PROBE_SCHEMA)
     hass.services.async_register(

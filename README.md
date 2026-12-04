@@ -20,6 +20,10 @@ radiator, and it gives you one device per radiator with
 It does the same for a heat pump with its buffer tank, a floor heating
 manifold and its loops, when probes are mapped to those.
 
+It also brings three [dashboard cards](#dashboard-cards): the heat pump with
+its buffer tank, the floor heating and the radiators, each as a drawing with
+its temperatures.
+
 Everything is local: the integration talks to your own MQTT broker and
 nothing else.
 
@@ -136,6 +140,41 @@ These devices have the same battery entities as a radiator. A place whose
 mapping is cleared becomes unavailable and keeps its entity, so a probe can be
 replaced without losing history; what is still without a probe at the next
 start of Home Assistant is removed.
+
+## Dashboard cards
+
+The integration brings three cards for a dashboard, drawn after the screens of
+the 7" display. They need no settings: each finds its own entities. Edit a
+dashboard, choose "Add card" and search for "Radiator Sensors".
+
+![The three cards](images/cards.png)
+
+| Card | Type | Shows |
+|---|---|---|
+| Heat pump | `custom:radiator-sensors-heat-pump-card` | Heat pump, buffer tank and pump in one drawing, with the seven temperatures and the two differences |
+| Floor heating | `custom:radiator-sensors-floor-card` | The manifold and each loop that has a probe, with supply, return and difference |
+| Radiators | `custom:radiator-sensors-radiators-card` | Each radiator with inlet, outlet and difference; a battery mark when its board runs on battery or its battery is low |
+
+Click a value to open its history. A place without a probe shows a dash. The
+heat pump and floor heating cards say what to do while nothing is mapped to
+them yet.
+
+Optional settings, in the card's editor or in YAML:
+
+```yaml
+type: custom:radiator-sensors-radiators-card
+title: Upstairs          # another title
+show_title: true         # false hides the title
+site: home               # only with more than one site
+radiators: [4, 5, 6]     # radiators card only: show these numbers
+```
+
+The colours follow your theme. A theme can set
+`radiator-sensors-supply-color`, `radiator-sensors-return-color`,
+`radiator-sensors-marker-color` and `radiator-sensors-manifold-color`.
+
+After an update of the integration, restart Home Assistant and reload the
+browser page; the app may need "Reload resources" or a restart.
 
 ## Boards that stop sending
 
